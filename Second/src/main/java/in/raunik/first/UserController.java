@@ -16,12 +16,16 @@ public class UserController {
         userDb.putIfAbsent(user.getId(), user);
         return "user created!";
     }
-    @PutMapping
+    @PutMapping()
     public String updateUser(@RequestBody User user){
         if(userDb.containsKey(user.getId())){
             userDb.put(user.getId(),user);
         }
         System.out.println(user.getEmail());
         return "User Updated!";
+    }
+    @GetMapping
+    public Map<Integer, User> getUsers(){
+        return userDb;
     }
 }
