@@ -2,7 +2,9 @@ package in.raunik.first;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -25,7 +27,13 @@ public class UserController {
         return "User Updated!";
     }
     @GetMapping
-    public Map<Integer, User> getUsers(){
-        return userDb;
+    public List<User> getUsers(){
+        return new ArrayList<>(userDb.values());
+    }
+    @DeleteMapping("/{id}")
+    public String Delete(@PathVariable int id){
+        userDb.remove(id);
+        return "That Id removed";
+
     }
 }
